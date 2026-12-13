@@ -5,6 +5,8 @@ import '../services/utilisateur_service.dart';
 import '../widgets/carte_chalet.dart';
 import 'recherche_page.dart';
 import 'mes_reservations_page.dart';
+import 'favoris_page.dart';
+import 'profil_page.dart';
 
 class AccueilPage extends StatelessWidget {
   const AccueilPage({super.key});
@@ -23,6 +25,26 @@ class AccueilPage extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => MesReservationsPage()),
+              );
+            },
+          ),
+          IconButton(
+            icon: Icon(Icons.favorite),
+            tooltip: 'Mes favoris',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => FavorisPage()),
+              );
+            },
+          ),
+          IconButton(
+            icon: Icon(Icons.person),
+            tooltip: 'Mon profil',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => ProfilPage()),
               );
             },
           ),
