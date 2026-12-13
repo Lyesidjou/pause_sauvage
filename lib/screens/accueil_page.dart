@@ -3,6 +3,7 @@ import '../models/chalet.dart';
 import '../services/chalet_service.dart';
 import '../services/utilisateur_service.dart';
 import '../widgets/carte_chalet.dart';
+import 'recherche_page.dart';
 
 class AccueilPage extends StatelessWidget {
   const AccueilPage({super.key});
@@ -36,7 +37,12 @@ class AccueilPage extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => RecherchePage()),
+                  );
+                },
                 child: Text('RECHERCHER'),
               ),
             ],
