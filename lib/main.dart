@@ -13,7 +13,19 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Pause Sauvage',
-      theme: ThemeData(colorSchemeSeed: Colors.green),
+      theme: ThemeData(
+        colorSchemeSeed: Colors.green,
+        appBarTheme: AppBarTheme(
+          backgroundColor: Colors.green[800],
+          foregroundColor: Colors.white,
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.green[800],
+            foregroundColor: Colors.white,
+          ),
+        ),
+      ),
       home: ConnexionPage(),
     );
   }
