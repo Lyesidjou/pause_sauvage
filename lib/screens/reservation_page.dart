@@ -6,8 +6,9 @@ import 'confirmation_page.dart';
 
 class ReservationPage extends StatefulWidget {
   final Chalet chalet;
+  final int? index;
 
-  const ReservationPage(this.chalet, {super.key});
+  const ReservationPage(this.chalet, {this.index, super.key});
 
   @override
   State<ReservationPage> createState() => _ReservationPageState();
@@ -21,12 +22,30 @@ class _ReservationPageState extends State<ReservationPage> {
   int nbNuits = 0;
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.index != null) {
+      Reservation ancienne = listeReservations[widget.index!];
+      _dateController.text = ancienne.dateArrivee;
+      _nuitsController.text = ancienne.nbNuits.toString();
+      _voyageursController.text = ancienne.nbVoyageurs.toString();
+      nbNuits = ancienne.nbNuits;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     int prixNuits = widget.chalet.prix * nbNuits;
     int total = prixNuits + 40;
 
     return Scaffold(
-      appBar: AppBar(title: Text('Réserver ${widget.chalet.nom}')),
+      appBar: AppBar(
+        title: Text(
+          widget.index == null
+              ? 'Réserver ${widget.chalet.nom}'
+              : 'Modifier la réservation',
+        ),
+      ),
       body: Padding(
         padding: EdgeInsets.all(20),
         child: Form(
@@ -134,16 +153,24 @@ class _ReservationPageState extends State<ReservationPage> {
                       nbNuits: int.parse(_nuitsController.text),
                       nbVoyageurs: int.parse(_voyageursController.text),
                     );
-                    ajouterReservation(nouvelleReservation);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ConfirmationPage(nouvelleReservation),
-                      ),
-                    );
+                    if (widget.index == null) {
+                      ajouterReservation(nouvelleReservation);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ConfirmationPage(nouvelleReservation),
+                        ),
+                      );
+                    } else {
+                      modifierReservation(widget.index!, nouvelleReservation);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('Réservation modifiée')),
+                      );
+                      Navigator.pop(context);
+                    }
                   }
                 },
-                child: Text('CONFIRMER'),
+                child: Text(widget.index == null ? 'CONFIRMER' : 'ENREGISTRER'),
               ),
             ],
           ),
