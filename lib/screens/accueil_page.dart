@@ -4,6 +4,7 @@ import '../services/chalet_service.dart';
 import '../services/utilisateur_service.dart';
 import '../widgets/carte_chalet.dart';
 import 'recherche_page.dart';
+import 'mes_reservations_page.dart';
 
 class AccueilPage extends StatelessWidget {
   const AccueilPage({super.key});
@@ -14,6 +15,18 @@ class AccueilPage extends StatelessWidget {
       appBar: AppBar(
         title: Text('Pause Sauvage'),
         automaticallyImplyLeading: false,
+        actions: [
+          IconButton(
+            icon: Icon(Icons.event_note),
+            tooltip: 'Mes réservations',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => MesReservationsPage()),
+              );
+            },
+          ),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(16),
