@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/chalet.dart';
+import 'reservation_page.dart';
 
 class DetailPage extends StatefulWidget {
   final Chalet chalet;
@@ -100,7 +101,14 @@ class _DetailPageState extends State<DetailPage> {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ReservationPage(widget.chalet),
+                        ),
+                      );
+                    },
                     child: Text('RÉSERVER'),
                   ),
                 ),
