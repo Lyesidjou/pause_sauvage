@@ -67,3 +67,31 @@ List<Chalet> getFavoris() {
   }
   return favoris;
 }
+
+List<Chalet> rechercherChalets(String destination, List<String> equipements, int prixMax) {
+  List<Chalet> resultats = [];
+  for (Chalet chalet in listeChalets) {
+    bool correspond = true;
+
+    if (destination.isNotEmpty &&
+        !chalet.ville.toLowerCase().contains(destination.toLowerCase()) &&
+        !chalet.nom.toLowerCase().contains(destination.toLowerCase())) {
+      correspond = false;
+    }
+
+    if (chalet.prix > prixMax) {
+      correspond = false;
+    }
+
+    for (String equipement in equipements) {
+      if (!chalet.equipements.contains(equipement)) {
+        correspond = false;
+      }
+    }
+
+    if (correspond) {
+      resultats.add(chalet);
+    }
+  }
+  return resultats;
+}
