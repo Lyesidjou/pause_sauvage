@@ -1,5 +1,6 @@
 import '../models/chalet.dart';
 
+// Liste des chalets disponibles, gardée en mémoire
 List<Chalet> listeChalets = [
   Chalet(
     nom: 'Chalet Aurore',
@@ -58,6 +59,7 @@ List<Chalet> listeChalets = [
   ),
 ];
 
+// Retourne les chalets marqués comme favoris
 List<Chalet> getFavoris() {
   List<Chalet> favoris = [];
   for (Chalet chalet in listeChalets) {
@@ -68,6 +70,7 @@ List<Chalet> getFavoris() {
   return favoris;
 }
 
+// Retourne les chalets qui correspondent à la destination, au prix max et aux équipements
 List<Chalet> rechercherChalets(String destination, List<String> equipements, int prixMax) {
   List<Chalet> resultats = [];
   for (Chalet chalet in listeChalets) {
